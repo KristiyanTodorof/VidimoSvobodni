@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bg" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВидимоСвободни — Достъпен уеб портал</title>
+  <meta name="description" content="Портал за незрящи и слабовиждащи потребители с пълна достъпност и лесна навигация." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Прескочи към основното съдържание</a>
+
+  <div id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="toolbar" role="toolbar" aria-label="Настройки за достъпност">
+    <span class="toolbar-label">Достъпност:</span>
+
+    <button class="btn-tool" id="btn-font-down" aria-label="Намали размера на шрифта">А−</button>
+    <span   id="font-size-display" aria-live="polite" aria-label="Текущ размер на шрифта">100%</span>
+    <button class="btn-tool" id="btn-font-up"   aria-label="Увеличи размера на шрифта">А+</button>
+
+    <div class="toolbar-sep" role="separator"></div>
+
+    <button class="btn-tool" id="btn-contrast"       aria-pressed="false" aria-label="Превключи висок контраст">⬛ Контраст</button>
+    <button class="btn-tool" id="btn-dyslexia"       aria-pressed="false" aria-label="Шрифт за дислексия">Дислексия</button>
+    <button class="btn-tool" id="btn-reading-guide"  aria-pressed="false" aria-label="Четящ водач">📍 Водач</button>
+    <button class="btn-tool" id="btn-slow-read"      aria-pressed="false" aria-label="Бавен темп на четене">🐢 Бавно</button>
+
+    <div class="toolbar-sep" role="separator"></div>
+
+    <button class="btn-tool" id="btn-tts" aria-label="Прочети цялата страница на глас">🔊 Прочети страницата</button>
+  </div>
+
+  <header role="banner">
+    <p class="logo">ВидимоСвободни</p>
+    <h1>Интернет без <span class="accent">бариери</span></h1>
+    <p class="tagline">Ресурси, инструменти и общност за незрящи и слабовиждащи потребители.</p>
+
+    <form id="search-form" role="search" aria-label="Търсене в сайта">
+      <label for="search-input" class="sr-only">Търсене</label>
+      <input
+        type="search"
+        id="search-input"
+        name="q"
+        placeholder="Търсете услуга, тема…"
+        autocomplete="off"
+        aria-describedby="search-hint"
+      />
+      <button type="submit" id="search-btn">Търси</button>
+    </form>
+    <p id="search-hint" class="search-hint">Натиснете Enter или бутона Търси.</p>
+    <div id="search-results" aria-live="polite" aria-label="Резултати от търсенето"></div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section aria-labelledby="clock-label">
+      <h2 id="clock-label" class="section-title">Текущо време</h2>
+      <div id="live-clock">
+        <span id="clock-time" aria-label="Текущо часовниково показание">--:--:--</span>
+        <p    id="clock-date" aria-label="Текуща дата"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-label">
+      <h2 id="services-label" class="section-title">Бързи услуги</h2>
+      <div id="services-grid" class="cards-grid" role="list"></div>
+    </section>
+
+    <section aria-labelledby="reader-label">
+      <h2 id="reader-label" class="section-title">Демо: четец на текст</h2>
+      <div id="reader-section">
+        <p id="reader-text">
+          Добре дошли в ВидимоСвободни — пространство, изградено с убеждението, че дигиталният свят
+          трябва да е отворен за всеки. Тук ще намерите инструменти, ресурси и общност, която ви
+          подкрепя всеки ден.
+        </p>
+        <div class="reader-controls" role="group" aria-label="Управление на четеца">
+          <button class="btn-primary" id="btn-read-text" aria-label="Прочети текста на глас">▶ Прочети</button>
+          <button class="btn-primary" id="btn-stop-text" aria-label="Спри четенето" disabled>■ Спри</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="keyboard-label">
+      <h2 id="keyboard-label" class="section-title">Клавиатурна навигация</h2>
+      <ul class="kbd-list" aria-label="Клавишни комбинации">
+        <li><kbd>Tab</kbd><span>Следващ елемент</span></li>
+        <li><kbd>Shift+Tab</kbd><span>Предишен елемент</span></li>
+        <li><kbd>Enter / Space</kbd><span>Активирай</span></li>
+        <li><kbd>H</kbd><span>Следващо заглавие (NVDA)</span></li>
+        <li><kbd>F6</kbd><span>Обходи секции</span></li>
+        <li><kbd>Alt + 1</kbd><span>Лента с инструменти</span></li>
+        <li><kbd>Esc</kbd><span>Затвори диалог</span></li>
+        <li><kbd>Ctrl + +</kbd><span>Увеличи мащаба</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2025 ВидимоСвободни · <a href="#">Политика за достъпност</a></p>
+  </footer>
+
+  <script src="domain/entities.js"></script>
+
+  <script src="infrastructure/EventBus.js"></script>
+  <script src="infrastructure/SettingsRepository.js"></script>
+  <script src="infrastructure/WebSpeechService.js"></script>
+  <script src="infrastructure/BrailleTranslatorService.js"></script>
+  <script src="infrastructure/misc.js"></script>
+
+  <script src="application/usecases.js"></script>
+
+  <script src="presentation/AnnouncerComponent.js"></script>
+  <script src="presentation/ToolbarComponent.js"></script>
+  <script src="presentation/ClockComponent.js"></script>
+  <script src="presentation/ServicesComponent.js"></script>
+  <script src="presentation/SearchComponent.js"></script>
+  <script src="presentation/BrailleModalComponent.js"></script>
+  <script src="presentation/misc.js"></script>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
